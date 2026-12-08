@@ -29,3 +29,9 @@ def load():
         'bypass': proxy.get('bypass', ''),
     }
     return cfg
+
+
+def telegram_ready(cfg):
+    """Токен, чат и пользователь обязательны. IP дата-центра Bot API — нет."""
+    tg = cfg.get('telegram') or {}
+    return all(str(tg.get(key) or '').strip() for key in ('bot_token', 'chat_id', 'user_id'))

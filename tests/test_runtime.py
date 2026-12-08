@@ -1482,3 +1482,11 @@ def test_analyzer_does_not_flip_relevant_without_location(cfg):
     assert out['relevance'] == 'relevant'
     assert out['execution'] == 'remote'
     assert any('Место исполнения не подтверждено' in u for u in out['unknowns'])
+
+
+def test_telegram_ready_without_optional_api_ip(cfg):
+    from zakupki.app import doctor
+    from zakupki.config import telegram_ready
+    cfg['telegram'] = {'bot_token': 'fake', 'chat_id': '42', 'user_id': '42', 'api_ip': ''}
+    assert telegram_ready(cfg)
+    assert doctor(cfg)['telegram_configured'] is True

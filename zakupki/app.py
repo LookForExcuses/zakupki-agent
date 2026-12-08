@@ -14,7 +14,7 @@ import urllib.parse
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from .config import ROOT, load
+from .config import ROOT, load, telegram_ready
 from .store import Store, digest, encode, month
 from .sources import (BrowserSources, MOSCOW_HINTS, OTHER_ABBR, OTHER_CITIES,
                        OTHER_REGIONS, POWER_PATTERN, PartialPass, _lower_blob,
@@ -966,7 +966,7 @@ def handle_update(cfg, store, update):
 
 
 def bot_once(cfg, store):
-    if not all(cfg['telegram'].values()):
+    if not telegram_ready(cfg):
         return False
     updates = api(cfg, 'getUpdates', {'offset': store.meta('bot-offset', 0), 'timeout': 30})
     for update in updates:
@@ -981,7 +981,7 @@ def status(cfg, store):
             'jobs': dict(store.db.execute('SELECT state,COUNT(*) FROM jobs GROUP BY state').fetchall()),
             'outbox': dict(store.db.execute('SELECT state,COUNT(*) FROM outbox GROUP BY state').fetchall()),
             'api_cost_and_reservations_usd': store.spent(),
-            'credentials': {'openrouter': bool(cfg['api_key']), 'telegram': all(cfg['telegram'].values())},
+            'credentials': {'openrouter': bool(cfg['api_key']), 'telegram': telegram_ready(cfg)},
             'sources': [dict(r) for r in store.db.execute('SELECT * FROM health')],
             'enabled_sources': [s for s,v in cfg['sources'].items() if v['enabled']]}
 
@@ -990,7 +990,7 @@ def doctor(cfg):
     modules = ['playwright', 'pdfplumber', 'docx', 'openpyxl']
     return {'python_modules': {m: bool(importlib.util.find_spec(m)) for m in modules},
             'ocr': bool(shutil.which('tesseract')), 'libreoffice': bool(shutil.which('libreoffice')),
-            'api_key_set': bool(cfg['api_key']), 'telegram_configured': all(cfg['telegram'].values()),
+            'api_key_set': bool(cfg['api_key']), 'telegram_configured': telegram_ready(cfg),
             'model': cfg['ai']['model'], 'budget_usd': cfg['ai']['monthly_limit_usd'],
             'proxy_configured': bool((cfg.get('proxy') or {}).get('server'))}
 
