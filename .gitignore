@@ -1,0 +1,22 @@
+# Секреты: config.json содержит bot_token телеграм-бота
+config.json
+
+# Рантайм-состояние и логи
+bot_offset.json
+*.log
+
+__pycache__/
+*.pyc
+.venv/
+.gstack/
+.DS_Store
+
+# Autonomous runtime and private snapshots
+backups/
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+.pytest_cache/
+config.runtime.json

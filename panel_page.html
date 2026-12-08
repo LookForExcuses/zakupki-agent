@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закупки — единый вход</title>
+<style>
+:root{--bg:#0b0f16;--panel:#121826;--panel2:#0f1521;--line:#1f2a3c;--text:#e6edf7;
+--muted:#8b9bb4;--accent:#6ee7b7;--blue:#60a5fa;--yellow:#fbbf24;--red:#f87171;
+--chip-red-bg:#3a1418;--chip-yellow-bg:#3a2a05;--chip-green-bg:#0f2f22;--chip-green:#34d399;
+--chip-blue-bg:#152238;--chip-blue:#7cb3f5;--chip-bg:#161f2e}
+body.light{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--line:#dbe3ee;--text:#132033;
+--muted:#5c6b82;--accent:#0f9d76;--blue:#1f6feb;--yellow:#b45309;--red:#d92d20;
+--chip-red-bg:#fde8e7;--chip-yellow-bg:#fef3c7;--chip-green-bg:#e6f6ef;--chip-green:#067a55;
+--chip-blue-bg:#e8f0fe;--chip-blue:#1f4fb8;--chip-bg:#eef2f8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,#121a29,#0b0f16);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+body.light header{background:linear-gradient(180deg,#ffffff,#f5f7fb)}
+h1{font-size:16px;margin:0;font-weight:600}
+h2{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line)}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+padding:6px 12px;font-size:12px;cursor:pointer}
+nav button.on{color:#062b1f;background:var(--accent);border-color:var(--accent);font-weight:600}
+.toolbar{display:flex;gap:10px;align-items:center;padding:12px 22px;flex-wrap:wrap}
+input[type=search],input[type=number]{background:var(--panel);border:1px solid var(--line);
+color:var(--text);border-radius:10px;padding:8px 12px;outline:none}
+input[type=search]{flex:1;max-width:420px}
+main{padding:8px 22px 40px;display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+display:grid;gap:8px}
+.row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.title{font-weight:600;font-size:14px;flex:1;min-width:240px}
+.price{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.b-relevant{color:#062b1f;background:var(--accent);border-color:var(--accent);font-weight:600}
+.b-review{color:#3a2a05;background:var(--yellow);border-color:var(--yellow);font-weight:600}
+.meta{color:var(--muted);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+padding:3px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.dl-red{color:var(--red);background:var(--chip-red-bg);border-color:var(--red)}
+.dl-yellow{color:var(--yellow);background:var(--chip-yellow-bg);border-color:var(--yellow)}
+.dl-green{color:var(--chip-green);background:var(--chip-green-bg);border-color:var(--chip-green)}
+.dl-blue{color:var(--chip-blue);background:var(--chip-blue-bg);border-color:var(--chip-blue)}
+.dl-muted{color:var(--muted);background:var(--chip-bg);border-color:var(--line)}
+.theme,.collect{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;
+padding:7px 12px;font-size:12px;cursor:pointer;margin-left:auto}
+.collect{margin-left:0;color:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.actions button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);
+border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+.actions button:hover{color:var(--text);border-color:#2c3b55}
+.actions button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.facts{color:var(--muted);font-size:12px;margin:0;padding-left:16px}
+.empty{color:var(--muted);padding:40px;text-align:center}
+.chk{color:var(--muted);font-size:12px;display:flex;gap:6px;align-items:center;background:var(--panel);
+border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.target{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+display:grid;gap:8px}
+.bar{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:22px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+.more{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;
+padding:10px 16px;cursor:pointer;justify-self:center}
+.hint{color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header>
+  <h1>Закупки</h1><span class="sub" id="stat">загрузка…</span>
+  <button class="collect" id="collect">🔄 Собрать сейчас</button>
+  <button class="theme" id="theme">☀️ Светлая</button>
+</header>
+<nav id="tabs"></nav>
+<div class="target" id="target"></div>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="поиск по названию…">
+  <label class="chk"><input id="msk" type="checkbox"> только Москва/МО</label>
+  <span class="sub" id="counter"></span>
+</div>
+<main id="list"></main>
+<script>
+const NICHES = [['all','Все'],['ai','🤖 ИИ'],['cctv','📹 Видео'],['skud','🚪 СКУД'],
+  ['dev','💻 Разработка'],['power','🔋 ИБП'],['servers','🖥 Серверы'],['it','💼 IT'],
+  ['hardware','🖥 Железо'],['gadgets','🎥 Видеотехника'],['demining','🛡 Разминирование'],
+  ['building','🏗 Стройка']];
+const TABS = [['inbox','Входящие'],['portfolio','Портфель'],['stats','Статистика'],['themes','Темы']];
+const STATUS = [['pool','В пул'],['work','В работу'],['won','Выиграно'],['skip','Пропустить']];
+let state = {tab:'inbox', niche:'all', q:'', region:'all', offset:0, items:[], stats:null, loading:false, seq:0};
+
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function money(v){ return (v === null || v === undefined || v === '') ? 'цена ?' : Math.round(v).toLocaleString('ru-RU') + ' ₽'; }
+function daysLeft(ts){ return ts ? Math.round((ts*1000 - Date.now())/86400000) : null; }
+function fmtDate(ts){ return ts ? new Date(ts*1000).toLocaleDateString('ru-RU') : '—'; }
+
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  el.innerHTML = TABS.map(([k,l]) => `<button data-k="${k}" class="${state.tab===k?'on':''}">${l}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.tab = b.dataset.k; state.offset = 0; state.items = []; state.loading = false; renderTabs(); load();
+  });
+}
+
+function renderTarget(){
+  const s = state.stats; if(!s) return;
+  const p = s.portfolio, target = p.target || 6000000;
+  const pct = Math.min(100, Math.round((p.net_profit / target) * 100));
+  document.getElementById('target').innerHTML = `
+    <div class="row"><b>Цель: ${money(target)} чистой прибыли</b>
+      <span class="sub">${p.count} договоров · сумма ${money(p.contracts_sum)} · чистая ${money(p.net_profit)}
+      ${p.without_margin ? `· без маржи ${p.without_margin}` : ''}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="hint">${pct}% цели. Чистая прибыль считается только там, где указана маржа.
+      Сумма контракта — не прибыль.</div>
+    ${state.tab==='portfolio' ? '<div><button class="more" id="crm-export">⬇️ Выгрузить в CRM (JSON + CSV)</button></div>' : ''}`;
+
+  const crm = document.getElementById('crm-export');
+  if(crm) crm.onclick = async () => {
+    const r = await (await fetch('/api/crm/export', {method:'POST'})).json();
+    crm.textContent = r.error ? ('Ошибка: ' + r.error) : `Готово: ${r.count} строк`;
+  };
+}
+
+function card(it){
+  const d = daysLeft(it.deadline_ts);
+  const cls = d===null ? 'dl-muted' : d<=1 ? 'dl-red' : d<=3 ? 'dl-yellow' : d<=7 ? 'dl-blue' : 'dl-green';
+  const rel = it.relevance==='relevant' ? '<span class="badge b-relevant">подходит</span>'
+            : it.relevance==='review' ? '<span class="badge b-review">уточнить</span>'
+            : '<span class="badge">без анализа</span>';
+  const score = it.score ? `<span class="badge">⭐ ${it.score}/5</span>` : '';
+  const effort = it.effort_days ? `<span class="badge">${it.effort_days} дн. (оценка)</span>` : '';
+  const facts = (it.facts||[]).map(f => `<li>${esc(f)}</li>`).join('');
+  const margin = it.margin_percent !== null && it.margin_percent !== undefined
+    ? `<span class="badge">маржа ${it.margin_percent}% · чистая ${money(it.net_profit)}</span>` : '';
+  const marginInput = state.tab === 'portfolio'
+    ? `<label class="hint">маржа, % <input type="number" min="0" max="100" step="1" style="width:72px"
+         value="${it.margin_percent ?? ''}" data-margin="${it.id}"></label>` : '';
+  return `<article class="card" data-id="${it.id}">
+    <div class="row"><div class="title">${esc(it.name)}</div><div class="price">${money(it.amount)}</div></div>
+    <div class="row">${rel}${score}${effort}${margin}<span class="badge">${esc(it.source)}</span>
+      <span class="meta">${esc(it.customer || 'заказчик ?')}</span></div>
+    <div class="meta">
+      <span class="chip ${cls}">срок: ${esc(it.deadline || 'не указан')}${d!==null?` · ${d} дн.`:''}</span>
+      <span>${esc(it.region)}</span>
+      <span>в базе с ${fmtDate(it.first_seen)}</span>
+      ${it.published_at ? `<span>опубликована ${esc(it.published_at)}</span>` : ''}
+      <a href="${esc(it.url)}" target="_blank">карточка</a>
+    </div>
+    ${facts ? `<ul class="facts">${facts}</ul>` : ''}
+    <div class="actions">
+      ${STATUS.map(([k,l]) => `<button data-s="${k}" class="${it.status===k?'on':''}">${l}</button>`).join('')}
+      ${marginInput}
+      <button class="deep-btn">📄 Разобрать документы</button>
+    </div>
+    <div class="deep" data-deep="${it.id}"></div>
+  </article>`;
+}
+
+function statsView(){
+  const s = state.stats; if(!s) return '';
+  const src = Object.entries(s.by_source||{}).sort((a,b)=>b[1]-a[1])
+    .map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
+  const niches = NICHES.filter(([k])=>k!=='all')
+    .map(([k,l])=>`<tr><td>${l}</td><td>${s.by_niche?.[k]||0}</td></tr>`).join('');
+  return `<div class="grid">
+    <div class="kpi">Собрано сегодня<b>${s.today.collected}</b></div>
+    <div class="kpi">Разобрано сегодня<b>${s.today.analyzed}</b></div>
+    <div class="kpi">Подходит сегодня<b>${s.today.relevant}</b></div>
+    <div class="kpi">Уточнить сегодня<b>${s.today.review}</b></div>
+    <div class="kpi">Отобрано сегодня<b>${s.today.selected}</b></div>
+    <div class="kpi">Сумма отобранного сегодня<b>${money(s.today.contracts_sum)}</b></div>
+  </div>
+  <div class="card"><h2>Всего активных</h2><div class="grid">
+    <div class="kpi">Активных<b>${s.active}</b></div>
+    <div class="kpi">Подходит<b>${s.relevant}</b></div>
+    <div class="kpi">Уточнить<b>${s.review}</b></div>
+    <div class="kpi">В базе<b>${s.purchases}</b></div>
+  </div></div>
+  <div class="card"><h2>Последние 7 дней</h2><table>
+    <tr><th>Дата</th><th>Собрано</th><th>Разобрано</th><th>Подходит</th><th>Отобрано</th><th>Сумма</th></tr>
+    ${(s.history||[]).map(d => `<tr><td>${d.date}</td><td>${d.collected}</td><td>${d.analyzed}</td>
+      <td>${d.relevant}</td><td>${d.selected}</td><td>${money(d.contracts_sum)}</td></tr>`).join('')}
+  </table></div>
+  <div class="card"><h2>По источникам</h2><table><tr><th>Источник</th><th>Активных</th></tr>${src}</table></div>
+  <div class="card"><h2>По темам</h2><table><tr><th>Тема</th><th>Активных</th></tr>${niches}</table></div>`;
+}
+
+function themesView(){
+  const s = state.stats; if(!s) return '';
+  return `<div class="grid">${NICHES.filter(([k])=>k!=='all').map(([k,l]) =>
+    `<button class="kpi" data-niche="${k}" style="text-align:left;cursor:pointer;color:var(--text)">
+      <span class="sub">${l}</span><b>${s.by_niche?.[k]||0}</b></button>`).join('')}</div>`;
+}
+
+async function load(append=false){
+  if(state.loading) return; state.loading = true;
+  const my = ++state.seq;
+  const p = new URLSearchParams({niche:state.niche, limit:'40', offset:String(state.offset)});
+  if(state.tab === 'portfolio') p.set('status','portfolio');
+  if(state.q) p.set('q', state.q);
+  if(state.region === 'moscow') p.set('region','moscow');
+  const data = await (await fetch('/api/items?' + p)).json();
+  if(my !== state.seq){ state.loading = false; return; }
+  state.stats = data.stats;
+  state.items = append ? state.items.concat(data.items) : data.items;
+  document.getElementById('stat').textContent =
+    `${data.stats.purchases.toLocaleString('ru-RU')} в базе · ${data.stats.active} активных · ` +
+    `${data.stats.relevant} подходит · ${data.stats.review} уточнить`;
+  document.getElementById('counter').textContent =
+    `показано ${state.items.length}${state.tab==='portfolio'?' в портфеле':''}`;
+  renderTarget();
+  const list = document.getElementById('list');
+  if(state.tab === 'stats'){ list.innerHTML = statsView(); state.loading=false; return; }
+  if(state.tab === 'themes'){
+    list.innerHTML = themesView();
+    list.querySelectorAll('[data-niche]').forEach(b => b.onclick = () => {
+      state.niche = b.dataset.niche; state.tab='inbox'; state.offset=0; state.items=[]; state.loading=false; renderTabs(); load();
+    });
+    state.loading=false; return;
+  }
+  const html = state.items.map(card).join('');
+  list.innerHTML = (html || '<div class="empty">Ничего не найдено. Измени фильтр или нажми «Собрать сейчас».</div>')
+    + (data.count === 40 ? '<button class="more" id="more">Показать ещё</button>' : '');
+  list.querySelectorAll('.actions button[data-s]').forEach(b => {
+    b.onclick = () => setStatus(b.closest('.card').dataset.id, b.dataset.s);
+  });
+  list.querySelectorAll('.deep-btn').forEach(b => {
+    b.onclick = () => startDeep(b.closest('.card').dataset.id);
+  });
+  list.querySelectorAll('[data-margin]').forEach(inp => {
+    inp.onchange = () => setMargin(inp.dataset.margin, inp.value === '' ? null : Number(inp.value));
+  });
+  const more = document.getElementById('more');
+  if(more) more.onclick = () => { state.offset += 40; load(true); };
+  state.loading = false;
+}
+
+async function setStatus(id, status){
+  await fetch('/api/status', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id, status})});
+  state.offset = 0; state.items = []; load();
+}
+async function setMargin(id, margin){
+  await fetch('/api/margin', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id, margin_percent: margin})});
+  state.offset = 0; state.items = []; load();
+}
+async function startDeep(id){
+  const box = document.querySelector(`.deep[data-deep="${id}"]`);
+  if(box) box.innerHTML = '<span class="meta">разбираю документы… 30–60 с</span>';
+  await fetch('/api/deep', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id})});
+  pollDeep(id);
+}
+async function pollDeep(id){
+  const d = await (await fetch('/api/deep?id=' + encodeURIComponent(id))).json();
+  const box = document.querySelector(`.deep[data-deep="${id}"]`);
+  if(!box) return;
+  if(d.state === 'running'){ box.innerHTML = '<span class="meta">разбираю документы…</span>'; setTimeout(()=>pollDeep(id), 3000); return; }
+  if(d.state === 'error'){ box.innerHTML = `<span class="meta">ошибка: ${esc(d.error)}</span>`; return; }
+  if(d.state === 'none'){ box.innerHTML = ''; return; }
+  const x = d.data || {};
+  const arr = a => (a||[]).map(v => `<li>${esc(v)}</li>`).join('');
+  box.innerHTML = `
+    <div class="meta"><b>Где работа:</b> ${esc(x.place_of_work || '—')}${x.remote_ok ? ' · удалённо можно' : ''}</div>
+    ${x.place_quote ? `<div class="meta">«${esc(x.place_quote)}»</div>` : ''}
+    ${x.must_have ? `<ul class="facts">${arr(x.must_have)}</ul>` : ''}
+    <div class="meta"><b>Приёмка:</b> ${esc((x.acceptance_docs||[]).join('; ') || '—')}</div>
+    <div class="meta"><b>Гарантии:</b> ${esc(x.guarantees || '—')}</div>
+    <div class="meta"><b>Схема:</b> ${esc(x.scheme || '—')}</div>
+    ${x.risks ? `<ul class="facts">${arr(x.risks)}</ul>` : ''}
+    ${x.checklist ? `<ul class="facts">${arr(x.checklist)}</ul>` : ''}
+    <div class="meta">${esc(d.model || '')} · $${(d.cost||0).toFixed(3)}${d.cached ? ' · из кэша' : ''}</div>`;
+}
+
+document.getElementById('msk').addEventListener('change', e => {
+  state.region = e.target.checked ? 'moscow' : 'all'; state.offset=0; state.items=[]; state.loading=false; load();
+});
+document.getElementById('q').addEventListener('input', e => {
+  state.q = e.target.value.trim(); clearTimeout(window._t);
+  window._t = setTimeout(() => { state.offset=0; state.items=[]; state.loading=false; load(); }, 250);
+});
+document.getElementById('collect').onclick = async () => {
+  const r = await (await fetch('/api/collect', {method:'POST'})).json();
+  const btn = document.getElementById('collect');
+  if(!r.started && r.state === 'running'){ btn.textContent = '⏳ Уже идёт'; return; }
+  btn.textContent = '⏳ Собираю…';
+  const t = setInterval(async () => {
+    const s = await (await fetch('/api/collect')).json();
+    if(s.state !== 'running'){
+      clearInterval(t); btn.textContent = s.state === 'error' ? '⚠️ Ошибка сбора' : '🔄 Собрать сейчас';
+      state.offset=0; state.items=[]; load();
+    }
+  }, 4000);
+};
+const savedTheme = localStorage.getItem('panel-theme') || 'light';
+document.body.classList.toggle('light', savedTheme === 'light');
+const themeBtn = document.getElementById('theme');
+function paintTheme(){ themeBtn.textContent = document.body.classList.contains('light') ? '🌙 Тёмная' : '☀️ Светлая'; }
+themeBtn.onclick = () => {
+  document.body.classList.toggle('light');
+  localStorage.setItem('panel-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  paintTheme();
+};
+paintTheme(); renderTabs(); load();
+</script></body></html>

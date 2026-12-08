@@ -1,0 +1,201 @@
+# Белый список для монитора закупок
+# Проверено DNS-резолвом 27.10.2026 с домашней сети автора.
+# Разрешать по домену, не по IP: у части площадок балансировщики и адреса меняются.
+# Нужен только исходящий TCP 443 (HTTPS). Входящие порты не требуются.
+
+# ---------------------------------------------------------------
+# P0. Работает сейчас — без этого монитор не собирает ничего
+# ---------------------------------------------------------------
+zakupki.gov.ru              # ЕИС: поиск, карточки, файлы документов (путь /…filestore…)
+www.zakupki.gov.ru
+zakupki.mos.ru              # Портал поставщиков Москвы: API, карточки, скачивание файлов
+old.zakupki.mos.ru          # API поиска котировочных сессий
+roseltorg.ru                # ссылки Росэлторга (редирект в ЕИС)
+www.roseltorg.ru
+
+# ---------------------------------------------------------------
+# P1. Российские ЭТП — сейчас блокируются сетью (TCP 443 не отвечает)
+# Домены резолвятся, соединение не устанавливается. Нужен VPN/маршрут.
+# ---------------------------------------------------------------
+agregatoreat.ru             # ЕАТ Берёзка
+www.agregatoreat.ru
+b2b-center.ru               # B2B-Center
+www.b2b-center.ru
+fabrikant.ru                # Фабрикант
+www.fabrikant.ru
+44.fabrikant.ru             # Фабрикант, федеральная секция
+otc.ru                      # ОТС
+www.otc.ru
+rts-market.ru               # РТС-маркет
+www.rts-market.ru
+sberbank-ast.ru             # Сбербанк-АСТ
+www.sberbank-ast.ru
+rts-tender.ru               # РТС-тендер
+www.rts-tender.ru
+tektorg.ru                  # ТЭК-Торг
+www.tektorg.ru
+etpgpb.ru                   # ЭТП ГПБ
+www.etpgpb.ru
+zakazrf.ru                  # ЗаказРФ
+www.zakazrf.ru
+lot-online.ru               # РАД / lot-online
+www.lot-online.ru
+zakupki.tatar               # ЭТП Республики Татарстан
+utender.ru                  # uTender
+tender.pro                  # Тендер.Про
+
+# ---------------------------------------------------------------
+# P2. СНГ — сеть доступна уже сейчас, адаптеров пока нет
+# ---------------------------------------------------------------
+icetrade.by                 # Беларусь, госзакупки
+zakupki.butb.by             # Беларусь, БУТБ
+goszakup.gov.kz             # Казахстан, госзакупки (есть открытый API)
+zakup.sk.kz                 # Казахстан, Samruk-Kazyna
+etender.uzex.uz             # Узбекистан, UZEX
+zakupki.okmot.kg            # Кыргызстан
+armeps.am                   # Армения
+achizitii.md                # Молдова
+etender.gov.az              # Азербайджан (сейчас блокирован)
+
+# ---------------------------------------------------------------
+# Служебное — без этого не работают анализ, доставка и установка
+# ---------------------------------------------------------------
+api.telegram.org            # доставка сообщений и приём команд бота
+openrouter.ai               # анализ закупок моделью
+pypi.org                    # установка зависимостей
+files.pythonhosted.org      # пакеты Python
+cdn.playwright.dev          # загрузка Chromium для Playwright
+
+# ---------------------------------------------------------------
+# Проверено: этих хостов НЕ существует, не добавлять
+# ---------------------------------------------------------------
+# filestore.zakupki.gov.ru   (DNS FAIL — файлы отдаёт сам zakupki.gov.ru)
+# newapi.zakupki.mos.ru      (DNS FAIL — API живёт на zakupki.mos.ru/newapi/…)
+# xarid.uz                   (DNS FAIL)
+# Поддомены карточек и файлов, которые адаптеры реально открывают
+44.tektorg.ru               # файлы документов ТЭК-Торг
+gos.etpgpb.ru               # карточки ЭТП ГПБ
+44.sberbank-ast.ru          # карточки 44-ФЗ Сбербанк-АСТ
+utp.sberbank-ast.ru         # карточки УТП Сбербанк-АСТ
+etp.otc.ru                  # карточки ОТС
+sberb2b.ru                  # SberB2B: карточки закупок Sberbank-АСТ
+www.sberb2b.ru
+etp.gpb.ru                  # файлы документов ЭТП ГПБ
+
+# ---------------------------------------------------------------
+# P3. Собственные порталы заказчиков — кандидаты, адаптеров пока нет
+# Проверено 04.11.2026: DNS есть, TCP 443 может не отвечать.
+# ---------------------------------------------------------------
+zakupki.gazprom.ru        # Газпром, собственный портал закупок
+zakupki.gazprom-neft.ru   # Газпром нефть
+zakupki.rosneft.ru        # Роснефть
+zakupki.rosatom.ru        # Росатом
+# zakupki.sberbank.ru     # DNS FAIL — проверять актуальный адрес
+# zakupki.rzd.ru          # DNS FAIL — проверять актуальный адрес
+
+# ---------------------------------------------------------------
+# P4. Магазины для подбора цен на оборудование
+# Проверено 05.11.2026: DNS есть, TCP 443 не отвечает (000/таймаут).
+# Добавлены для маршрутизации через VPN, чтобы работал прямой поиск цен.
+# ---------------------------------------------------------------
+dns-shop.ru                 # DNS
+www.dns-shop.ru
+citilink.ru                 # Citilink
+www.citilink.ru
+regard.ru                   # Regard
+www.regard.ru
+nix.ru                      # NIX
+www.nix.ru
+ozon.ru                     # Ozon
+www.ozon.ru
+wildberries.ru              # Wildberries
+www.wildberries.ru
+market.yandex.ru            # Яндекс Маркет
+mvideo.ru                   # М.Видео
+www.mvideo.ru
+onlinetrade.ru              # Onlinetrade
+www.onlinetrade.ru
+xcom-shop.ru                # XCOM-SHOP
+www.xcom-shop.ru
+serverflow.ru               # ServerFlow
+3logic.ru                   # 3Logic
+chipdip.ru                  # ChipDip
+www.chipdip.ru
+e-katalog.ru                # E-Katalog
+price.ru                    # Price.ru
+megamarket.ru               # Мегамаркет
+akbekb.ru                   # АКБ-ЕКБ (АКБ 12В)
+ensse.ru                    # ENSSE (АКБ для ИБП)
+comparema.ru                # Comparema (сравнение цен)
+1000va.ru                   # 1000va (картриджи RBC)
+www.1000va.ru
+ups-mag.ru                  # UPS-Mag
+www.ups-mag.ru
+ivssystem.ru                # IVS System (APC)
+newnets.ru                  # Newnets
+www.newnets.ru
+ami-com.ru                  # AMI-Com (Ippon)
+ibp-ups.com                 # IBP-UPS (Парус)
+solarbreeze.ru              # SolarBreeze (CSB)
+www.solarbreeze.ru
+cybernetworks.ru            # Cybernetworks (SNR)
+andpro.ru                   # Andpro (Systeme Electric)
+electro-room.com            # Electro-Room (Powerman)
+www.electro-room.com
+77up.ru                     # 77up (Powerman)
+tpshop.ru                   # TPShop (APC)
+brcb.ru                     # BRCB (аналоги RBC)
+medic-service.ru            # Medic-Service (Ippon)
+systeme.ru                  # Systeme Electric
+
+# ---------------------------------------------------------------
+# P5. Земля и недвижимость — добавлено 15.11.2026
+# Объявления, торги, проверка. Для torgi.gov.ru/easuz/rad.ru:
+# если выход VPN не российский, пускать напрямую (блокируют иностранный IP).
+# ---------------------------------------------------------------
+avito.ru
+www.avito.ru
+m.avito.ru
+cian.ru
+www.cian.ru
+domclick.ru
+www.domclick.ru
+realty.yandex.ru
+youla.ru
+www.youla.ru
+restate.ru
+www.restate.ru
+move.ru
+www.move.ru
+n1.ru
+www.n1.ru
+mirkvartir.ru
+www.mirkvartir.ru
+torgi.gov.ru
+www.torgi.gov.ru
+easuz.mosreg.ru
+mio.mosreg.ru
+mosreg.ru
+www.mosreg.ru
+rad.ru
+www.rad.ru
+fedresurs.ru
+www.fedresurs.ru
+bankrot.fedresurs.ru
+nspd.gov.ru
+pkk.rosreestr.ru
+rosreestr.gov.ru
+www.rosreestr.gov.ru
+lk.rosreestr.ru
+egrul.nalog.ru
+fssp.gov.ru
+www.fssp.gov.ru
+kad.arbitr.ru
+reestr-zalogov.ru
+www.reestr-zalogov.ru
+nalog.gov.ru
+www.nalog.gov.ru
+gosuslugi.ru
+www.gosuslugi.ru
+2gis.ru
+www.2gis.ru

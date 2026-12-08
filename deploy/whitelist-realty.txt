@@ -1,0 +1,77 @@
+# Домены для сделок с землёй: объявления, торги, проверка.
+# Формат: один домен в строке, без https:// и без пути.
+# В Amnezia: "Раздельное туннелирование -> по сайтам".
+# ВАЖНО: если выход VPN — не Россия, российские сайты (torgi.gov.ru, easuz, rad.ru)
+# могут блокировать иностранный IP. Тогда их нужно НЕ заворачивать в VPN, а пускать напрямую.
+# Если выход VPN — Россия, наоборот: добавить их в туннель.
+
+# --- Объявления ---
+avito.ru
+www.avito.ru
+m.avito.ru
+cian.ru
+www.cian.ru
+domclick.ru
+www.domclick.ru
+realty.yandex.ru
+youla.ru
+www.youla.ru
+restate.ru
+www.restate.ru
+move.ru
+www.move.ru
+n1.ru
+www.n1.ru
+mirkvartir.ru
+www.mirkvartir.ru
+
+# --- Государственные и муниципальные торги ---
+torgi.gov.ru
+www.torgi.gov.ru
+easuz.mosreg.ru
+mio.mosreg.ru
+mosreg.ru
+www.mosreg.ru
+rts-tender.ru
+www.rts-tender.ru
+roseltorg.ru
+www.roseltorg.ru
+sberbank-ast.ru
+www.sberbank-ast.ru
+etpgpb.ru
+www.etpgpb.ru
+fabrikant.ru
+www.fabrikant.ru
+zakazrf.ru
+www.zakazrf.ru
+rad.ru
+www.rad.ru
+
+# --- Банкротство и банковские активы ---
+fedresurs.ru
+www.fedresurs.ru
+bankrot.fedresurs.ru
+
+# --- Проверка и данные ---
+nspd.gov.ru
+pkk.rosreestr.ru
+rosreestr.gov.ru
+www.rosreestr.gov.ru
+egrul.nalog.ru
+fssp.gov.ru
+www.fssp.gov.ru
+kad.arbitr.ru
+reestr-zalogov.ru
+www.reestr-zalogov.ru
+nalog.gov.ru
+www.nalog.gov.ru
+gosuslugi.ru
+www.gosuslugi.ru
+
+# --- Аналитика и карты ---
+domclick.ru
+cian.ru
+yandex.ru
+www.yandex.ru
+2gis.ru
+www.2gis.ru
