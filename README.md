@@ -2,6 +2,7 @@
 
 <p align="left">
   <a href="https://github.com/LookForExcuses/zakupki-agent/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-F59E0B?style=flat-square&labelColor=0D1117" alt="Release v1.0.0"></a>
+  <a href="https://github.com/LookForExcuses/zakupki-agent/releases"><img src="https://img.shields.io/github/downloads/LookForExcuses/zakupki-agent/total?style=flat-square&label=downloads&color=34D399&labelColor=0D1117" alt="GitHub Downloads"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=0D1117" alt="Python 3.11+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square&labelColor=0D1117" alt="MIT License"></a>
   <a href="https://t.me/aidevsecopsbot"><img src="https://img.shields.io/badge/Telegram-@aidevsecopsbot-26A5E4?style=flat-square&logo=telegram&logoColor=white&labelColor=0D1117" alt="Telegram"></a>
