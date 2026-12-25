@@ -1,5 +1,14 @@
 # Закупочный агент
 
+<p align="left">
+  <a href="https://github.com/LookForExcuses/zakupki-agent/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-F59E0B?style=flat-square&labelColor=0D1117" alt="Release v1.0.0"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=0D1117" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square&labelColor=0D1117" alt="MIT License"></a>
+  <a href="https://t.me/aidevsecopsbot"><img src="https://img.shields.io/badge/Telegram-@aidevsecopsbot-26A5E4?style=flat-square&logo=telegram&logoColor=white&labelColor=0D1117" alt="Telegram"></a>
+  <a href="https://x.com/ViceBuilder"><img src="https://img.shields.io/badge/X-@ViceBuilder-F8FAFC?style=flat-square&logo=x&logoColor=white&labelColor=0D1117" alt="X @ViceBuilder"></a>
+  <a href="https://www.youtube.com/@SynapseAIBlog"><img src="https://img.shields.io/badge/YouTube-SYNAPSE-FF0000?style=flat-square&logo=youtube&logoColor=white&labelColor=0D1117" alt="YouTube"></a>
+</p>
+
 Локальный монитор публичных закупок. Он собирает карточки, читает документы в заданных лимитах, просит модель разложить факты с цитатами и приносит результат в Telegram.
 
 Заявку агент не подаёт. Ставку не делает. Кнопки в чате ставят разбор в очередь или сохраняют оценку человека. Участие решает человек.
