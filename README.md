@@ -1,14 +1,26 @@
-# Закупочный агент
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="Zakupki Agent" width="100%">
+</p>
 
-<p align="left">
+<h1 align="center">Закупочный агент (Zakupki Agent)</h1>
+
+<p align="center">
   <a href="https://github.com/LookForExcuses/zakupki-agent/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-F59E0B?style=flat-square&labelColor=0D1117" alt="Release v1.0.0"></a>
   <a href="https://github.com/LookForExcuses/zakupki-agent/releases"><img src="https://img.shields.io/github/downloads/LookForExcuses/zakupki-agent/total?style=flat-square&label=downloads&color=34D399&labelColor=0D1117" alt="GitHub Downloads"></a>
+  <a href="https://github.com/LookForExcuses/zakupki-agent/actions/workflows/ci.yml"><img src="https://github.com/LookForExcuses/zakupki-agent/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=0D1117" alt="Python 3.11+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square&labelColor=0D1117" alt="MIT License"></a>
+</p>
+
+<p align="center">
   <a href="https://t.me/aidevsecopsbot"><img src="https://img.shields.io/badge/Telegram-@aidevsecopsbot-26A5E4?style=flat-square&logo=telegram&logoColor=white&labelColor=0D1117" alt="Telegram"></a>
   <a href="https://x.com/ViceBuilder"><img src="https://img.shields.io/badge/X-@ViceBuilder-F8FAFC?style=flat-square&logo=x&logoColor=white&labelColor=0D1117" alt="X @ViceBuilder"></a>
-  <a href="https://www.youtube.com/@SynapseAIBlog"><img src="https://img.shields.io/badge/YouTube-SYNAPSE-FF0000?style=flat-square&logo=youtube&logoColor=white&labelColor=0D1117" alt="YouTube"></a>
+  <a href="https://www.youtube.com/@SynapseAIBlog"><img src="https://img.shields.io/badge/YouTube-SYNAPSE_%2F%2F_AI_%26_Web3-FF0000?style=flat-square&logo=youtube&logoColor=white&labelColor=0D1117" alt="YouTube SYNAPSE"></a>
+  <a href="https://www.youtube.com/@achtoesli-days"><img src="https://img.shields.io/badge/YouTube-%D0%A7%D1%82%D0%BE_%D0%95%D1%81%D0%BB%D0%B8%3F-FF0000?style=flat-square&logo=youtube&logoColor=white&labelColor=0D1117" alt="YouTube Что Если?"></a>
+  <a href="https://www.instagram.com/synapsai_dev/"><img src="https://img.shields.io/badge/Instagram-@synapsai__dev-E4405F?style=flat-square&logo=instagram&logoColor=white&labelColor=0D1117" alt="Instagram"></a>
 </p>
+
+> *English summary:* Local Python public procurement & tender monitor with Playwright ETP adapters, citation-grounded RAG document extraction, and Telegram digest delivery (`109` passing tests).
 
 Локальный монитор публичных закупок. Он собирает карточки, читает документы в заданных лимитах, просит модель разложить факты с цитатами и приносит результат в Telegram.
 
